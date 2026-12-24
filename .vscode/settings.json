@@ -1,0 +1,15 @@
+{
+    "idf.currentSetup": "C:\\Users\\hossein.gholami\\.espressif\\esp-idf-v6.1.1",
+    "idf.customExtraVars": {
+        "IDF_PATH": "C:\\Users\\hossein.gholami\\.espressif\\esp-idf-v6.1.1",
+        "IDF_TOOLS_PATH": "C:\\Users\\hossein.gholami\\.espressif",
+        "IDF_PYTHON_ENV_PATH": "C:\\Users\\hossein.gholami\\.espressif\\python_env\\idf6.1_py3.12_env",
+        "PYTHONUTF8": "1"
+    },
+    "idf.buildPath": "build",
+    "idf.openOcdConfigs": ["board/esp32s3-builtin.cfg"],
+    "idf.extensionActivationMode": "always",
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false,
+    "cmake.automaticReconfigure": false
+}
