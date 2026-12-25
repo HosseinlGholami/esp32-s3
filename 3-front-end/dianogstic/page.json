@@ -1,0 +1,482 @@
+{
+  "bg": "#101525",
+  "name": "Diagnostics",
+  "source": "dianogstic",
+  "widgets": [
+    {
+      "action": "screen:0",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "< HOME",
+      "value": 0,
+      "w": 144,
+      "x": 48,
+      "y": 0
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#FF0000",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 16,
+      "kind": "Panel",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "",
+      "value": 0,
+      "w": 46,
+      "x": 5,
+      "y": 49
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#00FF00",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 16,
+      "kind": "Panel",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "",
+      "value": 0,
+      "w": 46,
+      "x": 51,
+      "y": 49
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#0000FF",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 16,
+      "kind": "Panel",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "",
+      "value": 0,
+      "w": 46,
+      "x": 97,
+      "y": 49
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#FFFFFF",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 16,
+      "kind": "Panel",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "",
+      "value": 0,
+      "w": 46,
+      "x": 143,
+      "y": 49
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#000000",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 16,
+      "kind": "Panel",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "",
+      "value": 0,
+      "w": 46,
+      "x": 189,
+      "y": 49
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "DIAG_MEMORY",
+      "fg": "#F4F6FF",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "FLASH 16M RAM 8M",
+      "value": 0,
+      "w": 240,
+      "x": 0,
+      "y": 70
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "DIAG_STATUS",
+      "fg": "#48E5B5",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "TOUCH OK CODEC OK",
+      "value": 0,
+      "w": 240,
+      "x": 0,
+      "y": 90
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "DIAG_RAW",
+      "fg": "#ADBBD8",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "RAW 120 160",
+      "value": 0,
+      "w": 240,
+      "x": 0,
+      "y": 111
+    },
+    {
+      "action": "VOLUME_DOWN",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 3,
+      "text": "-",
+      "value": 0,
+      "w": 44,
+      "x": 5,
+      "y": 138
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "",
+      "fg": "#ADBBD8",
+      "h": 44,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "VOL",
+      "value": 0,
+      "w": 45,
+      "x": 51,
+      "y": 138
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "SPEAKER_VOLUME",
+      "fg": "#48E5B5",
+      "h": 44,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "100",
+      "value": 0,
+      "w": 45,
+      "x": 144,
+      "y": 138
+    },
+    {
+      "action": "VOLUME_UP",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 3,
+      "text": "+",
+      "value": 0,
+      "w": 44,
+      "x": 191,
+      "y": 138
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "DIAG_XY",
+      "fg": "#ADBBD8",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "XY  120 160",
+      "value": 0,
+      "w": 240,
+      "x": 0,
+      "y": 185
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "DIAG_LEVEL",
+      "fg": "#48E5B5",
+      "h": 8,
+      "kind": "Bar",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "",
+      "value": 38,
+      "w": 230,
+      "x": 5,
+      "y": 208
+    },
+    {
+      "action": "AUDIO",
+      "align": "center",
+      "bg": "#48E5B5",
+      "bind": "DIAG_AUDIO",
+      "fg": "#101525",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "RECORD",
+      "value": 0,
+      "w": 102,
+      "x": 4,
+      "y": 224
+    },
+    {
+      "action": "TONE",
+      "align": "center",
+      "bg": "#7455EE",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "TONE",
+      "value": 0,
+      "w": 58,
+      "x": 110,
+      "y": 224
+    },
+    {
+      "action": "CLEAR",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "CLEAR",
+      "value": 0,
+      "w": 64,
+      "x": 172,
+      "y": 224
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "DIAG_TAPS",
+      "fg": "#48E5B5",
+      "h": 20,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "TAPS 0/15",
+      "value": 0,
+      "w": 148,
+      "x": 46,
+      "y": 275
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#101525",
+      "bind": "DIAG_STATS",
+      "fg": "#ADBBD8",
+      "h": 20,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "000M ERR000",
+      "value": 0,
+      "w": 148,
+      "x": 46,
+      "y": 296
+    },
+    {
+      "action": "TARGET_1",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "DIAG_TARGET_1",
+      "fg": "#48E5B5",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "1",
+      "value": 0,
+      "w": 44,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "action": "TARGET_2",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "DIAG_TARGET_2",
+      "fg": "#48E5B5",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "2",
+      "value": 0,
+      "w": 44,
+      "x": 196,
+      "y": 0
+    },
+    {
+      "action": "TARGET_3",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "DIAG_TARGET_3",
+      "fg": "#48E5B5",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "3",
+      "value": 0,
+      "w": 44,
+      "x": 98,
+      "y": 138
+    },
+    {
+      "action": "TARGET_4",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "DIAG_TARGET_4",
+      "fg": "#48E5B5",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "4",
+      "value": 0,
+      "w": 44,
+      "x": 0,
+      "y": 276
+    },
+    {
+      "action": "TARGET_5",
+      "align": "center",
+      "bg": "#1C2941",
+      "bind": "DIAG_TARGET_5",
+      "fg": "#48E5B5",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "5",
+      "value": 0,
+      "w": 44,
+      "x": 196,
+      "y": 276
+    }
+  ]
+}

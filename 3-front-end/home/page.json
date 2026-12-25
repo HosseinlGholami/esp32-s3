@@ -1,0 +1,272 @@
+{
+  "bg": "#101525",
+  "name": "Home",
+  "source": "home",
+  "widgets": [
+    {
+      "action": "",
+      "align": "left",
+      "bg": "#101525",
+      "bind": "DEVICE_NAME",
+      "fg": "#F4F6FF",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 1,
+      "text": "ES3C28P",
+      "value": 65,
+      "w": 120,
+      "x": 12,
+      "y": 10
+    },
+    {
+      "action": "",
+      "align": "right",
+      "bg": "#101525",
+      "bind": "",
+      "fg": "#FFC966",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 1,
+      "text": "DEMO",
+      "value": 65,
+      "w": 60,
+      "x": 168,
+      "y": 10
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 172,
+      "kind": "Panel",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 1,
+      "text": "",
+      "value": 65,
+      "w": 220,
+      "x": 10,
+      "y": 38
+    },
+    {
+      "action": "",
+      "align": "left",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#A4AEC8",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 1,
+      "text": "BTC / USD",
+      "value": 65,
+      "w": 80,
+      "x": 22,
+      "y": 48
+    },
+    {
+      "action": "",
+      "align": "right",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#43E4AD",
+      "h": 18,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 1,
+      "text": "+3.26%",
+      "value": 65,
+      "w": 76,
+      "x": 142,
+      "y": 48
+    },
+    {
+      "action": "",
+      "align": "left",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 30,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 3,
+      "text": "$97,842.50",
+      "value": 65,
+      "w": 196,
+      "x": 22,
+      "y": 72
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#43E4AD",
+      "h": 64,
+      "kind": "Chart",
+      "points": [
+        17,
+        22,
+        18,
+        27,
+        24,
+        34,
+        32,
+        49,
+        41,
+        46,
+        29,
+        25,
+        30,
+        26,
+        38,
+        34,
+        53,
+        48,
+        57,
+        51,
+        60,
+        55,
+        72,
+        78,
+        67,
+        70,
+        59,
+        61,
+        49,
+        53,
+        45,
+        58,
+        68,
+        65,
+        75,
+        73,
+        91,
+        85,
+        89
+      ],
+      "scale": 1,
+      "text": "",
+      "value": 65,
+      "w": 196,
+      "x": 22,
+      "y": 110
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#A4AEC8",
+      "h": 16,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 1,
+      "text": "1 HOUR   /   SAMPLE DATA",
+      "value": 65,
+      "w": 196,
+      "x": 22,
+      "y": 182
+    },
+    {
+      "action": "",
+      "align": "center",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 40,
+      "kind": "Panel",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 1,
+      "text": "",
+      "value": 65,
+      "w": 220,
+      "x": 10,
+      "y": 218
+    },
+    {
+      "action": "",
+      "align": "left",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#FFC966",
+      "h": 22,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "GOLD",
+      "value": 65,
+      "w": 75,
+      "x": 22,
+      "y": 227
+    },
+    {
+      "action": "",
+      "align": "right",
+      "bg": "#1C2439",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 22,
+      "kind": "Label",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "$2,684.30",
+      "value": 65,
+      "w": 116,
+      "x": 102,
+      "y": 227
+    },
+    {
+      "action": "screen:1",
+      "align": "center",
+      "bg": "#7254EF",
+      "bind": "",
+      "fg": "#F4F6FF",
+      "h": 44,
+      "kind": "Button",
+      "points": [
+        0,
+        100
+      ],
+      "scale": 2,
+      "text": "DIAGNOSTICS >",
+      "value": 65,
+      "w": 220,
+      "x": 10,
+      "y": 266
+    }
+  ]
+}

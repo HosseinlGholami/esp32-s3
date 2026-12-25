@@ -4,6 +4,8 @@ Draft 0.1 · 25 December 2026 · Based on the [product requirements](../prd/READ
 
 Start with the [development plan and M1 checklist](development-plan.md).
 
+Use [UI Designer](../../2-tools/UI-designer/README.md) to prototype touch screens and generate the layout for the [UI service](../../components/service/ui/README.md). The front end forwards navigation requests to the [core FSM](../../components/logic/core-fsm/README.md#page-transitions), which owns the active page.
+
 ## 1. Delivery plan
 
 Plan for **seven milestones**. M5 delivers a useful desktop monitor with live prices, saved settings and audible alarms. M6 adds hands-free queries. M7 qualifies the complete release on the physical board.

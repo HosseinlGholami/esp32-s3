@@ -4,4 +4,11 @@ menu "ES3C28P"
         default y
         help
             Enable the touch-driven hardware test. Recording requires a tap.
+    config ES3C28P_DESIGNED_UI
+        bool "Use UI Designer screens"
+        depends on ES3C28P_DIAGNOSTICS
+        default n
+        help
+            Replace the M1 test screen with the generated screens.
+            The diagnostics core and USB commands stay available.
 endmenu

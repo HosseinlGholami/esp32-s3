@@ -4,6 +4,8 @@
 #include "settings.h"
 
 static core_state_t current = DIAGNOSTICS_STATE;
+static unsigned active_page = CORE_PAGE_DIAGNOSTICS;
+static unsigned page_count;
 static param_diag_t snapshot;
 static bool initialized;
 static bool muted;
@@ -18,6 +20,29 @@ void core_fsm_init(void)
 }
 
 core_state_t core_fsm_state(void) { return current; }
+
+esp_err_t core_fsm_register_pages(unsigned count)
+{
+    if (!initialized || page_count)
+        return ESP_ERR_INVALID_STATE;
+    if (!count)
+        return ESP_ERR_INVALID_ARG;
+    page_count = count;
+    active_page = CORE_PAGE_HOME;
+    return ESP_OK;
+}
+
+unsigned core_fsm_page(void) { return active_page; }
+
+static esp_err_t navigate(unsigned destination)
+{
+    if (!page_count || !snapshot.display_ok)
+        return ESP_ERR_INVALID_STATE;
+    if (destination >= page_count)
+        return ESP_ERR_INVALID_ARG;
+    active_page = destination;
+    return ESP_OK;
+}
 
 void core_fsm_tick(void)
 {
@@ -46,6 +71,8 @@ static esp_err_t start_audio(diag_command_t command)
 static esp_err_t handle_diagnostics(core_event_t event)
 {
     switch (event.type) {
+    case CORE_EVENT_NAVIGATE:
+        return navigate(event.page);
     case CORE_EVENT_TARGET:
         if (event.target >= DIAG_TARGETS)
             return ESP_ERR_INVALID_ARG;

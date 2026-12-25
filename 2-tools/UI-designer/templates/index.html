@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Designer · ES3C28P</title>
+<link rel="stylesheet" href="/static/editor.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#6246eb"/><path d="M7 8h8v8H7zM17 8h8v5h-8zM7 18h8v6H7zM17 15h8v9h-8z" fill="#fff"/><path fill="#ad9fff" d="M17 15h8v9h-8z"/></svg> UI Designer</div>
+  <div class="file">
+    <button id="fileBtn" title="Project menu"><i data-i="folder"></i><span id="projectName"></span><i data-i="down"></i></button>
+    <div id="menu" hidden><button id="openDevice">Open device pages</button><button id="blank">New project</button><button id="rename">Rename project</button><button id="open">Open JSON…</button><button id="save">Save JSON</button><button id="archive">Download ZIP</button><button id="sample">Load example</button></div>
+    <input id="upload" type="file" accept=".json" hidden>
+  </div>
+  <span id="saved">Saved locally</span><div class="grow"></div>
+  <button id="undo" title="Undo (Ctrl+Z)"><i data-i="undo"></i></button><button id="redo" title="Redo (Ctrl+Y)"><i data-i="redo"></i></button>
+  <div class="sep"></div>
+  <button id="preview" class="outline"><i data-i="play"></i>Preview</button>
+  <button id="export" class="primary"><i data-i="code"></i>Generate C</button>
+</header>
+<main>
+ <aside class="left">
+   <section><h2>Widgets</h2><div id="palette"></div></section>
+   <section class="stack"><h2>Layers <small id="count"></small><span class="grow"></span><button id="raise" title="Bring forward"><i data-i="up"></i></button><button id="lower" title="Send backward"><i data-i="down"></i></button></h2><div id="layers"></div></section>
+ </aside>
+ <article>
+   <nav><i data-i="screens"></i><select id="pages" aria-label="Screen"></select>
+   <button id="addPage" title="Add screen"><i data-i="plus"></i></button>
+   <button id="savePage" class="outline" hidden>Save page</button>
+   <span class="grow"></span>
+   <button id="grid" title="Toggle grid and 4 px snapping"><i data-i="grid"></i></button><div class="sep"></div>
+   <button id="minus" title="Zoom out"><i data-i="minus"></i></button><button id="zoom" title="Fit screen"></button><button id="plus" title="Zoom in"><i data-i="plus"></i></button></nav>
+   <div id="stage"><div id="work"><div id="device"><canvas width="240" height="320"></canvas><div id="mesh" hidden></div><div id="selection" hidden><b></b><em></em></div></div></div></div>
+   <footer><i data-i="chip"></i>ES3C28P<span>240 × 320 px</span><span>RGB565</span><span class="grow"></span><span id="coords"></span></footer>
+ </article>
+ <aside class="right"><h2>Properties</h2><div id="inspector"></div></aside>
+</main>
+<div id="toast" hidden></div>
+<script>const cfg={{config|tojson}};</script>
+<script src="/static/editor.js"></script>
+</body></html>

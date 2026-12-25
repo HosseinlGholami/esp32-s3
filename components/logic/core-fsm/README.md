@@ -4,6 +4,26 @@
 
 Use `PRIV_REQUIRES core-fsm`. The only application state is `DIAGNOSTICS_STATE`. All events leave the device in that state. Recording, playback and tone measurement are phases of the [audio worker](../../service/diagnostics/loopback.c).
 
+## Page transitions
+
+The core owns the active page within `DIAGNOSTICS_STATE`. The generated front end registers the layout's page count once during startup. The core selects page 0 (Home). The original M1 screen skips registration and stays on Diagnostics.
+
+| Current page | Requested destination | Result |
+|---|---|---|
+| Home | `CORE_PAGE_DIAGNOSTICS` | Diagnostics |
+| Diagnostics | `CORE_PAGE_HOME` | Home |
+| Either | Current page | No redraw |
+| Either | Out of range or display offline | Reject and keep the current page |
+
+```c
+esp_err_t result = core_fsm_dispatch((core_event_t){
+    .type = CORE_EVENT_NAVIGATE,
+    .page = CORE_PAGE_DIAGNOSTICS,
+});
+```
+
+The [front end](../front-user/designer_front.c) reads `core_fsm_page()` after dispatch and before each input poll so other clients on the owner task can request navigation too. Generated projects can use additional zero-based destinations within their registered page count. Navigation does not write NVS or reset diagnostic counters.
+
 ## Execution
 
 1. Call `core_fsm_init()` once. It starts the diagnostic services and publishes the first [snapshot](../../service/param/include/param_diag.h).
@@ -23,6 +43,7 @@ All event constants use the `CORE_EVENT_` prefix.
 
 | Event | Effect |
 |---|---|
+| NAVIGATE | Validate the destination and update the active page. |
 | TARGET | Increment one of five counters up to three. Reject out-of-range indices. |
 | RECORD, TONE | Request capture or tone measurement while idle and unmuted. |
 | PLAY | Play a ready clip once. A stale Play request cannot start capture. |

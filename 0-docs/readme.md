@@ -4,6 +4,14 @@ For firmware development, see the [ESP-IDF setup and build instructions](system-
 
 The [component guide](../components/README.md) covers the hardware drivers, [persistent parameters](../components/service/param/README.md) and [USB diagnostic commands](../components/service/diagnostics/README.md).
 
+## UI Designer
+
+Run `.\2-tools\UI-designer\start.ps1` from the repository root to open the [Flask UI Designer](../2-tools/UI-designer/README.md). Arrange widgets on the 240 × 320 screen, bind parameters and assign button events. **Generate C** writes the [layout](../components/service/ui/generated/layout.c) and [editable design](../components/service/ui/generated/design.json) directly into `components/service/ui/generated/`. To display the generated screens, enable **ES3C28P → Use UI Designer screens** in `idf.py menuconfig` and rebuild.
+
+See the [editable Home and Diagnostics screens](../3-front-end/README.md) for page shortcuts, the save workflow and hardware behavior.
+
+## Hardware reference
+
 The **ES3C28P** is the 2.8-inch capacitive-touch version of the LCDWiki ESP32-S3 display board. The shared manuals also cover the ES3N28P, which omits touch. Use the **ES3C28P** drawings for enclosure design.
 
 Start with the [schematic](hw-doc/2.8inch_ESP32-S3_Display_Schematic.pdf), [GPIO worksheet](hw-doc/GPIO.xlsx) or [dimension drawing](hw-doc/ES3C28P_Size.pdf). All files below are local copies from the [LCDWiki product page](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display).
