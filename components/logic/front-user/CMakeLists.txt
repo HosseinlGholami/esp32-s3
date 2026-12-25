@@ -6,4 +6,4 @@ endif()
 
 idf_component_register(SRCS ${front_source}
                        INCLUDE_DIRS "include"
-                       PRIV_REQUIRES core-fsm ui lcd touch param)
+                       PRIV_REQUIRES core-fsm ui lcd touch param wifi)

@@ -35,3 +35,18 @@ esp_err_t core_setting_step_volume(int delta)
     int next = volume + delta;
     return param_set_int16(PARAM_SPEAKER_VOLUME, next < 0 ? 0 : next > 100 ? 100 : next);
 }
+
+esp_err_t core_setting_step_poll_rate(int delta)
+{
+    const param_info_t *info = param_info(PARAM_MARKET_POLL_S);
+    int16_t rate;
+    esp_err_t err = param_get_int16(PARAM_MARKET_POLL_S, &rate);
+    if (err != ESP_OK)
+        return err;
+    int next = rate + delta;
+    if (next < info->min)
+        next = (int)info->min;
+    if (next > info->max)
+        next = (int)info->max;
+    return param_set_int16(PARAM_MARKET_POLL_S, (int16_t)next);
+}

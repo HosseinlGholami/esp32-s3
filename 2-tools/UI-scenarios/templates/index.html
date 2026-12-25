@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ES3C28P UI scenarios</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>ES3C28P UI scenarios</h1>
+<p class="hint">Click to tap. Click-drag left on Home to swipe to Settings. This drives a JS port of
+   core_fsm.c/designed_ui.c against the real <code>3-front-end/*/page.json</code> files - no network
+   calls, no firmware involved.</p>
+<div class="layout">
+  <div class="device">
+    <canvas id="screen" width="240" height="320"></canvas>
+  </div>
+  <div class="panel">
+    <h2>Mock network state</h2>
+    <div class="row">
+      <span>Wi-Fi:</span>
+      <button data-wifi="OFF">OFF</button>
+      <button data-wifi="CONNECTING">CONNECTING</button>
+      <button data-wifi="CONNECTED">CONNECTED</button>
+      <button data-wifi="FAILED">FAILED</button>
+    </div>
+    <div class="row">
+      <span>Market:</span>
+      <button data-market="OK">OK</button>
+      <button data-market="STALE">STALE</button>
+      <button data-market="IDLE">IDLE</button>
+    </div>
+    <h2>Page</h2>
+    <div class="row" id="pageButtons"></div>
+    <h2>Event log</h2>
+    <ul id="log"></ul>
+  </div>
+</div>
+<script src="/static/sim.js"></script>
+<script src="/static/render.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

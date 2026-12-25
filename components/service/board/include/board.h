@@ -13,7 +13,7 @@ extern "C" {
 #endif
 
 typedef struct {
-    esp_err_t params, bus, display, touch, mic, speaker;
+    esp_err_t params, bus, display, touch, mic, speaker, wifi, market;
 } board_status_t;
 
 // Call once on the peripheral owner task. Each field reports an independent result.

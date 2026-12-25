@@ -2,6 +2,11 @@
 #include "board.h"
 #include "diagnostics.h"
 #include "settings.h"
+#include "wifi_draft.h"
+#include "wifi_service.h"
+#include "ota_draft.h"
+#include "market_service.h"
+#include <string.h>
 
 static core_state_t current = DIAGNOSTICS_STATE;
 static unsigned active_page = CORE_PAGE_DIAGNOSTICS;
@@ -41,6 +46,10 @@ static esp_err_t navigate(unsigned destination)
     if (destination >= page_count)
         return ESP_ERR_INVALID_ARG;
     active_page = destination;
+    if (destination == CORE_PAGE_CONNECTION) {
+        wifi_draft_begin();
+        ota_draft_begin();
+    }
     return ESP_OK;
 }
 
@@ -56,6 +65,19 @@ void core_fsm_tick(void)
         muted = now;
     }
     diagnostics_sample(&snapshot);
+    wifi_service_poll();
+    wifi_service_status_t wifi = wifi_service_status();
+    snapshot.wifi_state = (uint8_t)wifi.state;
+    snapshot.wifi_rssi = wifi.rssi;
+    snapshot.wifi_reason = wifi.reason;
+    market_status_t market = market_service_status();
+    snapshot.market_state = (uint8_t)market.state;
+    snapshot.gold_price = market.gold_price;
+    snapshot.silver_price = market.silver_price;
+    if (market.chart_count) {
+        memcpy(snapshot.chart, market.chart, market.chart_count);
+        snapshot.chart_count = market.chart_count;
+    }
     param_diag_publish(&snapshot);
 }
 
@@ -100,6 +122,52 @@ static esp_err_t handle_diagnostics(core_event_t event)
         return core_setting_step_volume(5);
     case CORE_EVENT_SET_PARAM:
         return core_setting_set(event.setting.key, event.setting.text);
+    case CORE_EVENT_WIFI_SCAN:
+        wifi_service_scan();
+        return ESP_OK;
+    case CORE_EVENT_WIFI_SELECT: {
+        const wifi_networks_t *list = wifi_service_networks();
+        if (active_page != CORE_PAGE_CONNECTION || list->state != NETWORK_READY ||
+            event.network_index >= list->count)
+            return ESP_ERR_INVALID_ARG;
+        const wifi_network_t *ap = &list->entries[event.network_index];
+        if (!ap->secured || strcmp(wifi_draft_get()->ssid, ap->ssid))
+            wifi_draft_set_password("");
+        return wifi_draft_set_ssid(ap->ssid);
+    }
+    case CORE_EVENT_WIFI_FIELD:
+        if (event.setting.key == PARAM_WIFI_SSID)
+            return wifi_draft_set_ssid(event.setting.text);
+        if (event.setting.key == PARAM_WIFI_PASSWORD)
+            return wifi_draft_set_password(event.setting.text);
+        return ESP_ERR_INVALID_ARG;
+    case CORE_EVENT_WIFI_SAVE: {
+        // The Connection page shares one Save button across the Wi-Fi and OTA
+        // fields; both drafts commit together.
+        esp_err_t err = wifi_draft_save();
+        if (err == ESP_OK)
+            err = ota_draft_save();
+        if (err == ESP_OK) {
+            const wifi_draft_t *draft = wifi_draft_get();
+            err = draft->ssid[0] ? wifi_service_connect(draft->ssid, draft->password)
+                                 : wifi_service_disconnect();
+        }
+        return err;
+    }
+    case CORE_EVENT_WIFI_CANCEL:
+        wifi_draft_cancel();
+        ota_draft_cancel();
+        return active_page == CORE_PAGE_CONNECTION ? navigate(active_page) : ESP_OK;
+    case CORE_EVENT_OTA_FIELD:
+        if (event.setting.key == PARAM_OTA_URL)
+            return ota_draft_set_url(event.setting.text);
+        if (event.setting.key == PARAM_OTA_SERVER)
+            return ota_draft_set_server(event.setting.text);
+        return ESP_ERR_INVALID_ARG;
+    case CORE_EVENT_RATE_DOWN:
+        return core_setting_step_poll_rate(-15);
+    case CORE_EVENT_RATE_UP:
+        return core_setting_step_poll_rate(15);
     default:
         return ESP_ERR_INVALID_ARG;
     }

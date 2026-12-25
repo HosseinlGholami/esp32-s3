@@ -8,7 +8,9 @@ The [component guide](../components/README.md) covers the hardware drivers, [per
 
 Run `.\2-tools\UI-designer\start.ps1` from the repository root to open the [Flask UI Designer](../2-tools/UI-designer/README.md). Arrange widgets on the 240 × 320 screen, bind parameters and assign button events. **Generate C** writes the [layout](../components/service/ui/generated/layout.c) and [editable design](../components/service/ui/generated/design.json) directly into `components/service/ui/generated/`. To display the generated screens, enable **ES3C28P → Use UI Designer screens** in `idf.py menuconfig` and rebuild.
 
-See the [editable Home and Diagnostics screens](../3-front-end/README.md) for page shortcuts, the save workflow and hardware behavior.
+See the [five editable device screens](../3-front-end/README.md) for page shortcuts, the save workflow and hardware behavior.
+
+For the complete firmware workflow, see the [project guide](../readme.md), [Wi-Fi setup](../components/service/wifi/README.md), [market service](../components/service/market/README.md) and [UI Scenarios](../2-tools/UI-scenarios/README.md).
 
 ## Hardware reference
 

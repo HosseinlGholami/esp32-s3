@@ -29,3 +29,7 @@ A single finger selects a control on contact and activates it on release. Motion
 A failed LCD transfer shuts off the backlight and sends DISPLAY_ERROR. A failed touch read sends TOUCH_ERROR. If settings fail to initialize, the screen shows NVS ERROR and hardware audio tests remain unavailable.
 
 Run [host tests](../../../tests/m1/run.ps1) to exercise the screen and input path. Physical checks are in the [M1 procedure](../../../0-docs/trd/m1-test.md).
+
+## Generated interface
+
+[designer_front.c](designer_front.c) registers page count and binds the Wi-Fi scan snapshot and editable Wi-Fi and OTA buffers. Each poll synchronizes the displayed page with the core and dispatches navigation, field, scan, selection and rate events. The picker supplies a row index. The [core](../core-fsm/README.md) validates selections and owns persistence and connection requests.

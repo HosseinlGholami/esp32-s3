@@ -3,6 +3,9 @@
 #include "designed_ui.h"
 #include "esp_log.h"
 #include "param_diag.h"
+#include "wifi_draft.h"
+#include "wifi_service.h"
+#include "ota_draft.h"
 
 static bool online;
 
@@ -30,6 +33,12 @@ void front_user_init(void)
         ESP_LOGE("front", "Cannot register UI pages");
         return;
     }
+    wifi_draft_t *draft = wifi_draft_mutable();
+    designed_ui_bind_networks(wifi_service_networks());
+    designed_ui_bind_wifi_fields(draft->ssid, sizeof(draft->ssid), draft->password,
+                                  sizeof(draft->password));
+    ota_draft_t *ota = ota_draft_mutable();
+    designed_ui_bind_ota_fields(ota->url, sizeof(ota->url), ota->server, sizeof(ota->server));
     online = sync_page();
     if (online)
         send((core_event_t){.type = CORE_EVENT_SET_PARAM, .setting = {PARAM_LCD_BACKLIGHT, "1"}});
@@ -52,6 +61,33 @@ void front_user_poll(void)
         send((core_event_t){.type = CORE_EVENT_NAVIGATE, .page = destination});
         sync_page();
         return;
+    case UI_WIFI_SCAN:
+        send((core_event_t){.type = CORE_EVENT_WIFI_SCAN});
+        return;
+    case UI_WIFI_SELECT:
+        send((core_event_t){.type = CORE_EVENT_WIFI_SELECT, .network_index = destination});
+        return;
+    case UI_WIFI_FIELD:
+        send((core_event_t){.type = CORE_EVENT_WIFI_FIELD,
+                             .setting = {(ParamKey_e)destination, designed_ui_wifi_text()}});
+        return;
+    case UI_WIFI_SAVE:
+        send((core_event_t){.type = CORE_EVENT_WIFI_SAVE});
+        return;
+    case UI_WIFI_CANCEL:
+        send((core_event_t){.type = CORE_EVENT_WIFI_CANCEL});
+        sync_page();
+        return;
+    case UI_OTA_FIELD:
+        send((core_event_t){.type = CORE_EVENT_OTA_FIELD,
+                             .setting = {(ParamKey_e)destination, designed_ui_wifi_text()}});
+        return;
+    case UI_RATE_DOWN:
+        event = CORE_EVENT_RATE_DOWN;
+        break;
+    case UI_RATE_UP:
+        event = CORE_EVENT_RATE_UP;
+        break;
     case UI_RECORD:
         event = CORE_EVENT_RECORD;
         break;

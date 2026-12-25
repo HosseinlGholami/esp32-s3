@@ -11,4 +11,19 @@ menu "ES3C28P"
         help
             Replace the M1 test screen with the generated screens.
             The diagnostics core and USB commands stay available.
+    config ES3C28P_WIFI_SETTINGS
+        bool "Enable Wi-Fi settings screen and STA connect"
+        depends on ES3C28P_DESIGNED_UI
+        default n
+        help
+            Add the Settings screen, on-screen keyboard and esp_wifi STA
+            connection attempt. Requires the UI Designer's generated
+            Settings page.
+    config ES3C28P_MARKET_DATA
+        bool "Fetch live gold and silver prices"
+        depends on ES3C28P_WIFI_SETTINGS
+        default n
+        help
+            Poll api.digikala.com for gold18/silver999 prices and the daily
+            gold chart once Wi-Fi is connected, and start NTP time sync.
 endmenu

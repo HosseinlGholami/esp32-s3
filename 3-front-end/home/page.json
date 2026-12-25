@@ -26,7 +26,7 @@
       "action": "",
       "align": "right",
       "bg": "#101525",
-      "bind": "",
+      "bind": "DIAG_WIFI",
       "fg": "#FFC966",
       "h": 18,
       "kind": "Label",
@@ -35,10 +35,10 @@
         100
       ],
       "scale": 1,
-      "text": "DEMO",
+      "text": "WIFI OFF",
       "value": 65,
-      "w": 60,
-      "x": 168,
+      "w": 120,
+      "x": 108,
       "y": 10
     },
     {
@@ -73,36 +73,17 @@
         100
       ],
       "scale": 1,
-      "text": "BTC / USD",
+      "text": "GOLD 18K / GRAM",
       "value": 65,
-      "w": 80,
+      "w": 196,
       "x": 22,
-      "y": 48
-    },
-    {
-      "action": "",
-      "align": "right",
-      "bg": "#1C2439",
-      "bind": "",
-      "fg": "#43E4AD",
-      "h": 18,
-      "kind": "Label",
-      "points": [
-        0,
-        100
-      ],
-      "scale": 1,
-      "text": "+3.26%",
-      "value": 65,
-      "w": 76,
-      "x": 142,
       "y": 48
     },
     {
       "action": "",
       "align": "left",
       "bg": "#1C2439",
-      "bind": "",
+      "bind": "DIAG_GOLD",
       "fg": "#F4F6FF",
       "h": 30,
       "kind": "Label",
@@ -110,8 +91,8 @@
         0,
         100
       ],
-      "scale": 3,
-      "text": "$97,842.50",
+      "scale": 2,
+      "text": "GOLD -- T",
       "value": 65,
       "w": 196,
       "x": 22,
@@ -186,7 +167,7 @@
         100
       ],
       "scale": 1,
-      "text": "1 HOUR   /   SAMPLE DATA",
+      "text": "GOLD 18K   /   24 HOURS",
       "value": 65,
       "w": 196,
       "x": 22,
@@ -224,9 +205,9 @@
         100
       ],
       "scale": 2,
-      "text": "GOLD",
+      "text": "SILVER",
       "value": 65,
-      "w": 75,
+      "w": 95,
       "x": 22,
       "y": 227
     },
@@ -234,7 +215,7 @@
       "action": "",
       "align": "right",
       "bg": "#1C2439",
-      "bind": "",
+      "bind": "DIAG_SILVER",
       "fg": "#F4F6FF",
       "h": 22,
       "kind": "Label",
@@ -243,30 +224,30 @@
         100
       ],
       "scale": 2,
-      "text": "$2,684.30",
+      "text": "SILVER -- T",
       "value": 65,
-      "w": 116,
-      "x": 102,
+      "w": 123,
+      "x": 95,
       "y": 227
     },
     {
-      "action": "screen:1",
+      "action": "",
       "align": "center",
-      "bg": "#7254EF",
+      "bg": "#101525",
       "bind": "",
-      "fg": "#F4F6FF",
+      "fg": "#A4AEC8",
       "h": 44,
-      "kind": "Button",
+      "kind": "Label",
       "points": [
         0,
         100
       ],
-      "scale": 2,
-      "text": "DIAGNOSTICS >",
+      "scale": 1,
+      "text": "<  SWIPE LEFT FOR SETTINGS",
       "value": 65,
       "w": 220,
       "x": 10,
-      "y": 266
+      "y": 264
     }
   ]
 }

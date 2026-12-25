@@ -18,12 +18,17 @@ typedef enum {
     PARAM_TIME_ZONE,
     PARAM_BTC_RISE_BPS,
     PARAM_GOLD_RISE_BPS,
+    PARAM_WIFI_SSID,
+    PARAM_WIFI_PASSWORD,
+    PARAM_OTA_URL,
+    PARAM_OTA_SERVER,
+    PARAM_MARKET_POLL_S,
     PARAM_COUNT
 } ParamKey_e;
 
 typedef enum { PARAM_TYPE_INT8, PARAM_TYPE_INT16, PARAM_TYPE_INT32, PARAM_TYPE_STRING } ParamType_e;
 
-enum { PARAM_STRING_CAPACITY = 64 }; // includes the terminating NUL
+enum { PARAM_STRING_CAPACITY = 128 }; // includes the terminating NUL
 
 typedef union {
     int8_t i8;

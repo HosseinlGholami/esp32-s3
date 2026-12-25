@@ -68,10 +68,13 @@ int main(void)
     assert(param_set_string(PARAM_TIME_ZONE, NULL) == ESP_ERR_INVALID_ARG);
     assert(param_set_string(PARAM_DEVICE_NAME, "") == ESP_ERR_INVALID_ARG);
     assert(param_set_string(PARAM_DEVICE_NAME, "1234567890123") == ESP_ERR_INVALID_ARG);
-    char longest[65];
+    char longest[PARAM_STRING_CAPACITY + 1];
     memset(longest, 'x', sizeof(longest));
-    longest[64] = 0;
+    longest[PARAM_STRING_CAPACITY] = 0;
     assert(param_set_string(PARAM_TIME_ZONE, longest) == ESP_ERR_INVALID_SIZE);
+    // The OTA URL expanded the shared buffer. Time zones still have a 63-byte limit.
+    longest[64] = 0;
+    assert(param_set_string(PARAM_TIME_ZONE, longest) == ESP_ERR_INVALID_ARG);
     longest[63] = 0;
     assert(param_set_string(PARAM_TIME_ZONE, longest) == ESP_OK);
     assert(param_set_callback(PARAM_DEVICE_NAME, changed) == ESP_OK);

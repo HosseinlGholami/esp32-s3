@@ -1,0 +1,15 @@
+body { font-family: system-ui, sans-serif; background: #0b0f1a; color: #e6e9f2; margin: 24px; }
+h1 { font-size: 18px; margin: 0 0 4px; }
+.hint { color: #9aa4bf; font-size: 13px; max-width: 640px; }
+.layout { display: flex; gap: 24px; align-items: flex-start; margin-top: 16px; }
+.device { border: 6px solid #2a2f3f; border-radius: 12px; display: inline-block; }
+canvas { display: block; image-rendering: pixelated; cursor: pointer; }
+.panel { min-width: 260px; }
+.panel h2 { font-size: 13px; color: #9aa4bf; text-transform: uppercase; margin: 16px 0 6px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+button { background: #1c2941; color: #e6e9f2; border: 1px solid #334066; border-radius: 6px;
+         padding: 4px 10px; font-size: 12px; cursor: pointer; }
+button:hover { background: #28385c; }
+#log { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto;
+       font-family: ui-monospace, monospace; font-size: 11px; }
+#log li { padding: 2px 0; border-bottom: 1px solid #1c2941; color: #9aa4bf; }

@@ -2,7 +2,7 @@
 
 [API](include/board.h) · [Hardware reference](../../../0-docs/readme.md)
 
-`board_init()` starts the settings store, shared bus, speaker, microphone, LCD and touch controller. Inspect each status field separately. An unavailable peripheral does not prevent the others from initializing. Subsequent calls return the original status. Reboot after correcting a startup fault.
+`board_init()` starts the settings store, shared bus, speaker, microphone, LCD and touch controller. With Wi-Fi and market options enabled it also initializes the [station](../wifi/README.md) and [market worker](../market/README.md). Startup success indicates service availability. Check the subsequent IP and HTTPS logs for network readiness. Inspect each status field separately. An unavailable peripheral does not prevent the others from initializing. Subsequent calls return the original status. Reboot after correcting a startup fault.
 
 ```c
 #include "board.h"

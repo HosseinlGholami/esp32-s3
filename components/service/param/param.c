@@ -15,6 +15,11 @@ static const param_info_t schema[PARAM_COUNT] = {
     [PARAM_TIME_ZONE] = {"time_zone", PARAM_TYPE_STRING, true, 1, 63, 1, {.str = "Asia/Tehran"}},
     [PARAM_BTC_RISE_BPS] = {"btc_rise", PARAM_TYPE_INT32, true, 10, 5000, 10, {.i32 = 300}},
     [PARAM_GOLD_RISE_BPS] = {"gold_rise", PARAM_TYPE_INT32, true, 10, 5000, 10, {.i32 = 300}},
+    [PARAM_WIFI_SSID] = {"wifi_ssid", PARAM_TYPE_STRING, true, 0, 32, 1, {.str = ""}},
+    [PARAM_WIFI_PASSWORD] = {"wifi_pass", PARAM_TYPE_STRING, true, 0, 63, 1, {.str = ""}},
+    [PARAM_OTA_URL] = {"ota_url", PARAM_TYPE_STRING, true, 0, 127, 1, {.str = ""}},
+    [PARAM_OTA_SERVER] = {"ota_server", PARAM_TYPE_STRING, true, 0, 63, 1, {.str = ""}},
+    [PARAM_MARKET_POLL_S] = {"poll_s", PARAM_TYPE_INT16, true, 15, 600, 15, {.i16 = 60}},
 };
 
 static ParamValue_u values[PARAM_COUNT];

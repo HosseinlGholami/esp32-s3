@@ -17,3 +17,7 @@ Use `PRIV_REQUIRES ui`. Call `ui_init()` with the initial diagnostic snapshot, t
 Pass each touch sample to `interaction_update()`. Pass zero fingers on release or a negative count on read failure. The result identifies a tap. For a target tap, read the zero-based target index from the gesture.
 
 [front-user](../../logic/front-user/README.md) chooses when to refresh, polls touch and translates tap results into application events. This service has no dependency on the FSM.
+
+## Runtime overlays
+
+The [five-page layout](../../../3-front-end/README.md) supplies placeholders for the live chart and editable fields. The renderer overlays a case-sensitive keyboard and a paged Wi-Fi picker. It suppresses live page redraws while an overlay owns input and restores the page on close. A change to scan state cancels a held touch to avoid selecting a newly drawn row. Keep widget indices synchronized with the [simulator](../../../2-tools/UI-scenarios/README.md).

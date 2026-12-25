@@ -1,6 +1,8 @@
 #include "board.h"
 #include "board_hw.h"
 #include "esp_check.h"
+#include "wifi_service.h"
+#include "market_service.h"
 
 static board_status_t status;
 static bool initialized;
@@ -43,6 +45,8 @@ board_status_t board_init(void)
     status.mic = mic_init();
     status.display = lcd_init();
     status.touch = touch_init();
+    status.wifi = wifi_service_init();
+    status.market = market_service_init();
     initialized = true;
     if (board_sync_controls() != ESP_OK && status.mic == ESP_OK) {
         // Never start recording with unknown privacy preferences.

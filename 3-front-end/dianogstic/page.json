@@ -4,7 +4,7 @@
   "source": "dianogstic",
   "widgets": [
     {
-      "action": "screen:0",
+      "action": "screen:1",
       "align": "center",
       "bg": "#1C2941",
       "bind": "",
@@ -16,7 +16,7 @@
         100
       ],
       "scale": 2,
-      "text": "< HOME",
+      "text": "< SETTINGS",
       "value": 0,
       "w": 144,
       "x": 48,

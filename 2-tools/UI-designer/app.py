@@ -17,23 +17,25 @@ app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=512 * 1024, TRUSTED_HOSTS=["127.0.0.1", "localhost"])
 OUTPUT = Path("components/service/ui/generated")
 app.config["OUTPUT_DIR"] = ROOT.parents[1] / OUTPUT
-PAGE_NAMES = ("home", "dianogstic")
+PAGE_NAMES = ("home", "settings-menu", "connection", "update-rate", "dianogstic")
 app.config["PAGE_DIR"] = ROOT.parents[1] / "3-front-end"
 write_lock = threading.Lock()
 FONT = json.loads((ROOT / "static/font.json").read_text())
 KINDS = ["Label", "Button", "Panel", "Bar", "Chart", "Line"]
 EVENTS = ["RECORD", "PLAY", "CLEAR", "TONE", "VOLUME_DOWN", "VOLUME_UP", "AUDIO",
+          "WIFI_SCAN", "WIFI_SAVE", "WIFI_CANCEL", "RATE_DOWN", "RATE_UP",
           *[f"TARGET_{i}" for i in range(1, 6)]]
 DIAGNOSTICS = ["DIAG_MEMORY", "DIAG_STATUS", "DIAG_RAW", "DIAG_XY", "DIAG_TAPS",
-               "DIAG_STATS", "DIAG_LEVEL", "DIAG_AUDIO", *[f"DIAG_TARGET_{i}" for i in range(1, 6)]]
+               "DIAG_STATS", "DIAG_LEVEL", "DIAG_AUDIO", "DIAG_WIFI", "DIAG_GOLD", "DIAG_SILVER",
+               *[f"DIAG_TARGET_{i}" for i in range(1, 6)]]
 BINDINGS = ["DEVICE_NAME", "SPEAKER_VOLUME", "MIC_MUTED", "BTC_RISE_BPS",
-            "GOLD_RISE_BPS", "TIME_ZONE", *DIAGNOSTICS]
+            "GOLD_RISE_BPS", "TIME_ZONE", "MARKET_POLL_S", *DIAGNOSTICS]
 
 
 @app.get("/")
 def index():
     return render_template("index.html", config=dict(font=FONT, kinds=KINDS,
-                           events=EVENTS, bindings=BINDINGS))
+                           events=EVENTS, bindings=BINDINGS, sources=PAGE_NAMES))
 
 
 def check(ok, message):

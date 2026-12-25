@@ -140,9 +140,10 @@ window.addEventListener("beforeunload", (e) => {
     e.returnValue = true;
   }
 });
-const sources = ["home", "dianogstic"];
+// A running Flask instance may still serve the earlier template until restarted.
+const sources = cfg.sources ?? ["home", "settings-menu", "connection", "update-rate", "dianogstic"];
 const deviceProject = () =>
-  project.screens.length === 2 && sources.every((s, i) => project.screens[i].source === s);
+  project.screens.length === sources.length && sources.every((s, i) => project.screens[i].source === s);
 let taps = [0, 0, 0, 0, 0],
   audio = "RECORD",
   level = 0,
@@ -814,7 +815,7 @@ $("#upload").onchange = async (e) => {
       return;
     }
     await post("validate", p);
-    if (p.screens.length === 2 && sources.every((s, i) => p.screens[i].source === s)) {
+    if (p.screens.length === sources.length && sources.every((s, i) => p.screens[i].source === s)) {
       const device = await (await fetch("/pages", { cache: "no-store" })).json();
       onDisk = device.screens?.map((s) => JSON.stringify(s)) || [];
     }

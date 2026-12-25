@@ -35,6 +35,7 @@ void diagnostics_init(param_diag_t *snapshot)
         ESP_LOGW(TAG, "Expected 16 MiB flash and 8 MiB PSRAM");
 
     board_status_t s = board_init();
+    ESP_LOGI(TAG, "Wi-Fi init=%s market init=%s", esp_err_to_name(s.wifi), esp_err_to_name(s.market));
     ESP_LOGI(TAG, "NVS=%s LCD=%s bus=%s touch=%s mic=%s speaker=%s", esp_err_to_name(s.params),
              esp_err_to_name(s.display), esp_err_to_name(s.bus), esp_err_to_name(s.touch),
              esp_err_to_name(s.mic), esp_err_to_name(s.speaker));

@@ -42,6 +42,8 @@ static esp_err_t print_value(ParamKey_e key)
 // Diagnostic builds expose only this project's non-secret registry.
 static esp_err_t execute(char *line)
 {
+    if (!strcmp(line, "wifi scan"))
+        return core_fsm_dispatch((core_event_t){.type = CORE_EVENT_WIFI_SCAN});
     if (strncmp(line, "p ", 2))
         return ESP_ERR_INVALID_ARG;
     char *name = line + 2;
@@ -52,6 +54,8 @@ static esp_err_t execute(char *line)
         ParamKey_e key = (ParamKey_e)i;
         if (strcmp(param_get_name(key), name))
             continue;
+        if (key == PARAM_WIFI_PASSWORD)
+            return ESP_ERR_NOT_FOUND;
         esp_err_t err = value ? core_fsm_dispatch((core_event_t){.type = CORE_EVENT_SET_PARAM,
                                                                  .setting = {key, value}})
                               : ESP_OK;

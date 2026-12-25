@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 import zipfile
 
-from app import app, color
+from app import PAGE_NAMES, app, color
 
 
 class DesignerTests(unittest.TestCase):
@@ -77,7 +77,11 @@ class DesignerTests(unittest.TestCase):
         root = self.directory.parent / "pages"
         self.addCleanup(app.config.update, PAGE_DIR=app.config["PAGE_DIR"])
         app.config["PAGE_DIR"] = root
-        for index, name in enumerate(["home", "dianogstic"]):
+        self.project["screens"][1:1] = [
+            dict(name=name, bg="#101525", widgets=[]) for name in PAGE_NAMES[1:-1]]
+        self.project["screens"][PAGE_NAMES.index("connection")]["widgets"] = [
+            dict(self.widget, action="WIFI_SCAN", text="SCAN")]
+        for index, name in enumerate(PAGE_NAMES):
             page = self.project["screens"][index]
             page["source"] = name
             (root / name).mkdir(parents=True)
@@ -85,19 +89,24 @@ class DesignerTests(unittest.TestCase):
         pages = self.client.get("/pages").get_json()
         self.assertEqual(pages["screens"], self.project["screens"])
         pages["screens"][0]["name"] = "Unsaved"
-        pages["screens"][1]["widgets"] = [
+        pages["screens"][-1]["widgets"] = [
             dict(self.widget, action="TARGET_3", bind="DIAG_TARGET_3"),
             dict(self.widget, action="AUDIO", bind="DIAG_AUDIO")]
         self.assertEqual(self.client.post("/pages/dianogstic", json=pages).status_code, 200)
         self.project = self.client.get("/pages").get_json()
         self.assertEqual(self.project["screens"][0]["name"], "Home")
-        self.assertEqual(self.project["screens"][1], pages["screens"][1])
+        self.assertEqual(self.project["screens"][-1], pages["screens"][-1])
         code = self.export()
+        self.assertIn("UI_WIFI_SCAN", code)
         self.assertIn("UI_TARGET_3", code)
         self.assertIn("DIAG_AUDIO", code)
         pages["screens"].reverse()
         self.assertEqual(self.client.post("/pages/home", json=pages).status_code, 400)
         self.assertEqual(self.client.post("/pages/unknown", json=pages).status_code, 404)
+
+    def test_editor_receives_device_page_order(self):
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn('"sources": ' + json.dumps(PAGE_NAMES), html)
 
     def test_colors(self):
         self.assertEqual([color(s) for s in ["#ff0000", "#00ff00", "#0000ff"]],

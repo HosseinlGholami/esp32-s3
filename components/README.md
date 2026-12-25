@@ -25,6 +25,8 @@ Reusable functionality built on the drivers. Board startup applies settings, par
 | [param](service/param/README.md) | Validated settings, callbacks and NVS | [param.h](service/param/include/param.h) |
 | [diagnostics](service/diagnostics/README.md) | Hardware reports, loopback and tone measurement | [diagnostics.h](service/diagnostics/include/diagnostics.h) |
 | [ui](service/ui/README.md) | Drawing, hit testing and gestures | [ui.h](service/ui/include/ui.h), [interaction.h](service/ui/include/interaction.h) |
+| [wifi](service/wifi/README.md) | Station lifecycle, scan results, retries and time sync | [wifi_service.h](service/wifi/include/wifi_service.h) |
+| [market](service/market/README.md) | HTTPS price and chart polling | [market_service.h](service/market/include/market_service.h) |
 
 ## logic
 

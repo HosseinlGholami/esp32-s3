@@ -62,9 +62,9 @@ static const widget_t screen_0[] = {
         .value = 65,
     },
     {
-        .kind = W_LABEL, .x = 168, .y = 10, .w = 60, .h = 18,
+        .kind = W_LABEL, .x = 108, .y = 10, .w = 120, .h = 18,
         .fg = 0xfe4c, .bg = 0x10a4, .scale = 1, .align = 2,
-        .text = "DEMO", .param = -1, .event = -1, .target = -1,
+        .text = "WIFI OFF", .param = DIAG_WIFI, .event = -1, .target = -1,
         .value = 65,
     },
     {
@@ -74,21 +74,15 @@ static const widget_t screen_0[] = {
         .value = 65,
     },
     {
-        .kind = W_LABEL, .x = 22, .y = 48, .w = 80, .h = 18,
+        .kind = W_LABEL, .x = 22, .y = 48, .w = 196, .h = 18,
         .fg = 0xa579, .bg = 0x1927, .scale = 1, .align = 0,
-        .text = "BTC / USD", .param = -1, .event = -1, .target = -1,
-        .value = 65,
-    },
-    {
-        .kind = W_LABEL, .x = 142, .y = 48, .w = 76, .h = 18,
-        .fg = 0x4735, .bg = 0x1927, .scale = 1, .align = 2,
-        .text = "+3.26%", .param = -1, .event = -1, .target = -1,
+        .text = "GOLD 18K / GRAM", .param = -1, .event = -1, .target = -1,
         .value = 65,
     },
     {
         .kind = W_LABEL, .x = 22, .y = 72, .w = 196, .h = 30,
-        .fg = 0xf7bf, .bg = 0x1927, .scale = 3, .align = 0,
-        .text = "$97,842.50", .param = -1, .event = -1, .target = -1,
+        .fg = 0xf7bf, .bg = 0x1927, .scale = 2, .align = 0,
+        .text = "GOLD -- T", .param = DIAG_GOLD, .event = -1, .target = -1,
         .value = 65,
     },
     {
@@ -100,7 +94,7 @@ static const widget_t screen_0[] = {
     {
         .kind = W_LABEL, .x = 22, .y = 182, .w = 196, .h = 16,
         .fg = 0xa579, .bg = 0x1927, .scale = 1, .align = 1,
-        .text = "1 HOUR   /   SAMPLE DATA", .param = -1, .event = -1, .target = -1,
+        .text = "GOLD 18K   /   24 HOURS", .param = -1, .event = -1, .target = -1,
         .value = 65,
     },
     {
@@ -110,29 +104,191 @@ static const widget_t screen_0[] = {
         .value = 65,
     },
     {
-        .kind = W_LABEL, .x = 22, .y = 227, .w = 75, .h = 22,
+        .kind = W_LABEL, .x = 22, .y = 227, .w = 95, .h = 22,
         .fg = 0xfe4c, .bg = 0x1927, .scale = 2, .align = 0,
-        .text = "GOLD", .param = -1, .event = -1, .target = -1,
+        .text = "SILVER", .param = -1, .event = -1, .target = -1,
         .value = 65,
     },
     {
-        .kind = W_LABEL, .x = 102, .y = 227, .w = 116, .h = 22,
+        .kind = W_LABEL, .x = 95, .y = 227, .w = 123, .h = 22,
         .fg = 0xf7bf, .bg = 0x1927, .scale = 2, .align = 2,
-        .text = "$2,684.30", .param = -1, .event = -1, .target = -1,
+        .text = "SILVER -- T", .param = DIAG_SILVER, .event = -1, .target = -1,
         .value = 65,
     },
     {
-        .kind = W_BUTTON, .x = 10, .y = 266, .w = 220, .h = 44,
-        .fg = 0xf7bf, .bg = 0x72bd, .scale = 2, .align = 1,
-        .text = "DIAGNOSTICS >", .param = -1, .event = -1, .target = 1,
+        .kind = W_LABEL, .x = 10, .y = 264, .w = 220, .h = 44,
+        .fg = 0xa579, .bg = 0x10a4, .scale = 1, .align = 1,
+        .text = "<  SWIPE LEFT FOR SETTINGS", .param = -1, .event = -1, .target = -1,
         .value = 65,
     },
 };
 static const widget_t screen_1[] = {
     {
-        .kind = W_BUTTON, .x = 48, .y = 0, .w = 144, .h = 44,
+        .kind = W_BUTTON, .x = 0, .y = 0, .w = 100, .h = 36,
         .fg = 0xf7bf, .bg = 0x1948, .scale = 2, .align = 1,
         .text = "< HOME", .param = -1, .event = -1, .target = 0,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 100, .y = 0, .w = 140, .h = 36,
+        .fg = 0xf7bf, .bg = 0x10a4, .scale = 2, .align = 1,
+        .text = "SETTINGS", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 10, .y = 80, .w = 220, .h = 64,
+        .fg = 0xf7bf, .bg = 0x72bd, .scale = 2, .align = 1,
+        .text = "1 CONNECTION", .param = -1, .event = -1, .target = 2,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 10, .y = 152, .w = 220, .h = 64,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 2, .align = 1,
+        .text = "2 UPDATE RATE", .param = -1, .event = -1, .target = 3,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 10, .y = 224, .w = 220, .h = 64,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 2, .align = 1,
+        .text = "3 DIAGNOSTICS", .param = -1, .event = -1, .target = 4,
+        .value = 0,
+    },
+};
+static const widget_t screen_2[] = {
+    {
+        .kind = W_BUTTON, .x = 0, .y = 0, .w = 70, .h = 28,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 1, .align = 1,
+        .text = "< BACK", .param = -1, .event = -1, .target = 1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 70, .y = 0, .w = 170, .h = 28,
+        .fg = 0xf7bf, .bg = 0x10a4, .scale = 1, .align = 1,
+        .text = "CONNECTION", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 0, .y = 28, .w = 240, .h = 16,
+        .fg = 0x4f36, .bg = 0x10a4, .scale = 1, .align = 1,
+        .text = "WIFI OFF", .param = DIAG_WIFI, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 10, .y = 48, .w = 220, .h = 14,
+        .fg = 0xa579, .bg = 0x10a4, .scale = 1, .align = 0,
+        .text = "SSID", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_PANEL, .x = 10, .y = 62, .w = 154, .h = 26,
+        .fg = 0xf7bf, .bg = 0x1927, .scale = 1, .align = 0,
+        .text = "", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 10, .y = 92, .w = 220, .h = 14,
+        .fg = 0xa579, .bg = 0x10a4, .scale = 1, .align = 0,
+        .text = "PASSWORD", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_PANEL, .x = 10, .y = 106, .w = 220, .h = 26,
+        .fg = 0xf7bf, .bg = 0x1927, .scale = 1, .align = 0,
+        .text = "", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 10, .y = 138, .w = 220, .h = 14,
+        .fg = 0xa579, .bg = 0x10a4, .scale = 1, .align = 0,
+        .text = "OTA URL", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_PANEL, .x = 10, .y = 152, .w = 220, .h = 26,
+        .fg = 0xf7bf, .bg = 0x1927, .scale = 1, .align = 0,
+        .text = "", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 10, .y = 184, .w = 220, .h = 14,
+        .fg = 0xa579, .bg = 0x10a4, .scale = 1, .align = 0,
+        .text = "OTA SERVER", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_PANEL, .x = 10, .y = 198, .w = 220, .h = 26,
+        .fg = 0xf7bf, .bg = 0x1927, .scale = 1, .align = 0,
+        .text = "", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 10, .y = 270, .w = 108, .h = 40,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 1, .align = 1,
+        .text = "CANCEL", .param = -1, .event = UI_WIFI_CANCEL, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 122, .y = 270, .w = 108, .h = 40,
+        .fg = 0x10a4, .bg = 0x4735, .scale = 1, .align = 1,
+        .text = "SAVE", .param = -1, .event = UI_WIFI_SAVE, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 168, .y = 58, .w = 62, .h = 30,
+        .fg = 0x10a4, .bg = 0x4735, .scale = 1, .align = 1,
+        .text = "SCAN", .param = -1, .event = UI_WIFI_SCAN, .target = -1,
+        .value = 0,
+    },
+};
+static const widget_t screen_3[] = {
+    {
+        .kind = W_BUTTON, .x = 0, .y = 0, .w = 100, .h = 36,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 2, .align = 1,
+        .text = "< BACK", .param = -1, .event = -1, .target = 1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 100, .y = 0, .w = 140, .h = 36,
+        .fg = 0xf7bf, .bg = 0x10a4, .scale = 2, .align = 1,
+        .text = "UPDATE RATE", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 0, .y = 110, .w = 240, .h = 20,
+        .fg = 0xa579, .bg = 0x10a4, .scale = 1, .align = 1,
+        .text = "PRICE POLL INTERVAL", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 10, .y = 140, .w = 54, .h = 54,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 3, .align = 1,
+        .text = "-", .param = -1, .event = UI_RATE_DOWN, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 64, .y = 140, .w = 112, .h = 54,
+        .fg = 0x4f36, .bg = 0x10a4, .scale = 3, .align = 1,
+        .text = "60", .param = PARAM_MARKET_POLL_S, .event = -1, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_BUTTON, .x = 176, .y = 140, .w = 54, .h = 54,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 3, .align = 1,
+        .text = "+", .param = -1, .event = UI_RATE_UP, .target = -1,
+        .value = 0,
+    },
+    {
+        .kind = W_LABEL, .x = 0, .y = 204, .w = 240, .h = 18,
+        .fg = 0xa579, .bg = 0x10a4, .scale = 1, .align = 1,
+        .text = "SECONDS  /  15 TO 600", .param = -1, .event = -1, .target = -1,
+        .value = 0,
+    },
+};
+static const widget_t screen_4[] = {
+    {
+        .kind = W_BUTTON, .x = 48, .y = 0, .w = 144, .h = 44,
+        .fg = 0xf7bf, .bg = 0x1948, .scale = 2, .align = 1,
+        .text = "< SETTINGS", .param = -1, .event = -1, .target = 1,
         .value = 0,
     },
     {
@@ -281,7 +437,10 @@ static const widget_t screen_1[] = {
     },
 };
 const page_t designed_pages[] = {
-    {0x10a4, 12, screen_0},
-    {0x10a4, 25, screen_1},
+    {0x10a4, 11, screen_0},
+    {0x10a4, 5, screen_1},
+    {0x10a4, 14, screen_2},
+    {0x10a4, 7, screen_3},
+    {0x10a4, 25, screen_4},
 };
 const unsigned designed_page_count = sizeof(designed_pages) / sizeof(designed_pages[0]);
