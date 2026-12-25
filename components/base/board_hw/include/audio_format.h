@@ -1,0 +1,2 @@
+#pragma once
+enum { AUDIO_SAMPLE_RATE = 16000, AUDIO_BLOCK_FRAMES = 320 };

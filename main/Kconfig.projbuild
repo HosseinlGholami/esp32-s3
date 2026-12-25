@@ -1,0 +1,7 @@
+menu "ES3C28P"
+    config ES3C28P_DIAGNOSTICS
+        bool "Run M1 peripheral diagnostics at boot"
+        default y
+        help
+            Enable the touch-driven hardware test. Recording requires a tap.
+endmenu

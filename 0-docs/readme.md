@@ -2,6 +2,8 @@
 
 For firmware development, see the [ESP-IDF setup and build instructions](system-requierment/readme.md).
 
+The [component guide](../components/README.md) covers the hardware drivers, [persistent parameters](../components/service/param/README.md) and [USB diagnostic commands](../components/service/diagnostics/README.md).
+
 The **ES3C28P** is the 2.8-inch capacitive-touch version of the LCDWiki ESP32-S3 display board. The shared manuals also cover the ES3N28P, which omits touch. Use the **ES3C28P** drawings for enclosure design.
 
 Start with the [schematic](hw-doc/2.8inch_ESP32-S3_Display_Schematic.pdf), [GPIO worksheet](hw-doc/GPIO.xlsx) or [dimension drawing](hw-doc/ES3C28P_Size.pdf). All files below are local copies from the [LCDWiki product page](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display).

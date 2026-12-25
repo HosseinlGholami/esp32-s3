@@ -1,6 +1,6 @@
 # Development plan — ES3C28P market monitor
 
-**Current state:** Planning complete for M1. Firmware implementation and physical tests are pending.
+**Current state:** M1 diagnostic firmware implemented and built. PC tests passed. Follow the [M1 hardware test procedure](m1-test.md) to complete physical validation.
 
 **First demo:** Power on the board, see the memory status and a color pattern, tap five targets, then record and play back a short phrase. This verifies the hardware used by every later feature without requiring an internet connection.
 
@@ -8,20 +8,20 @@ Use the [TRD](README.md) for technical requirements, the [PRD](../prd/README.md)
 
 ## 1. First sprint — M1 hardware diagnostics
 
-Allow **2–3 engineer-days** with the board, a USB-C data cable and a compatible speaker available. The [existing entry point](../../main/main.c) is empty. The [build defaults](../../sdkconfig.defaults) already select ESP32-S3, 16 MB flash, octal PSRAM and USB Serial/JTAG. A compiled image alone cannot confirm the fitted hardware.
+Allow **2–3 engineer-days** with the board, a USB-C data cable and a compatible speaker available. The [entry point](../../main/main.c) selects diagnostics using Kconfig. The [build defaults](../../sdkconfig.defaults) select ESP32-S3, 16 MB flash, octal PSRAM and USB Serial/JTAG. A compiled image alone cannot confirm the fitted hardware.
 
 ### Day 1 — Get pixels on the display
 
 - [ ] **M1.1 · Establish the baseline.** Build from the root with Ctrl+Shift+B or the commands below. Record the SDK version, firmware revision and build result. Identify the board revision and USB port. Before replacing the factory demo, preserve a recoverable backup if needed. Keep flash dumps outside Git.
-- [ ] **M1.2 · Start the board component.** Add `components/board` with a public initialization API and a private pin map based on the [hardware reference](../readme.md). Register dependencies explicitly because the project uses a minimal build. Keep the speaker amplifier muted through startup.
-- [ ] **M1.3 · Boot diagnostics.** Report detected flash, initialized PSRAM, available internal RAM, reset reason and initialization failures over USB. If a peripheral fails, keep the diagnostic log accessible and report which step failed.
+- [x] **M1.2 · Start the board component.** Added [board services](../../components/service/board/include/board.h) and a shared pin map based on the [hardware reference](../readme.md). Dependencies are explicit for the minimal build. The amplifier is configured to start muted.
+- [x] **M1.3 · Boot diagnostics.** Report detected flash, initialized PSRAM, available internal RAM, reset reason and initialization failures over USB. If a peripheral fails, keep the diagnostic log accessible and report which step failed.
 - [ ] **M1.4 · Display.** Initialize the ILI9341V in 240 × 320 portrait. Respect the shared board reset. Draw an edge border, labeled corners and red, green, blue, white and black patches. Enable the backlight after the first frame.
 
 **Day 1 evidence:** A boot log and a photo showing the whole border, correct orientation and recognizable colors. Investigate memory mismatches before adding voice models.
 
 ### Day 2 — Touch and microphone
 
-- [ ] **M1.5 · Shared bus.** Initialize one I²C bus for touch and codec. Verify the FT6336G at `0x38` and identify the codec independently. Record discovery results. Neither driver should recreate the bus.
+- [x] **M1.5 · Shared bus.** Initialize one I²C bus for touch and codec. Verify the FT6336G at `0x38` and identify the codec independently. Record discovery results. Neither driver should recreate the bus.
 - [ ] **M1.6 · Touch mapping.** Show targets at (22,22), (217,22), (120,160), (22,297) and (217,297). Use 44 × 44 pixel hit areas. Display the raw and mapped coordinates. Test each target three times. Verify that one swipe does not also activate a button.
 - [ ] **M1.7 · Audio input.** Configure the ES8311 and I²S. Display a microphone level meter. Capture a two-second sample only after a deliberate tap. A proposed 16 kHz, mono, 16-bit buffer costs 64,000 bytes. Keep it in RAM and discard it after playback or cancellation.
 
@@ -46,16 +46,20 @@ idf.py build
 idf.py size
 ```
 
-### Proposed code layout for M1
+### Implemented M1 layout
 
 | Location | Responsibility |
 |---|---|
 | `main/main.c` | Select operating mode, initialize components and report startup status |
-| `components/board/include/board.h` | Public board services and initialization results |
-| `components/board/board_pins.h` | Private GPIO assignments and signal polarities |
-| `components/board/board.c` | Initialization order and shared bus ownership |
-| `components/board/display.c`, `touch.c`, `audio.c` | Device-specific drivers behind the board API |
-| `components/diagnostics/` | Test screens, touch checks, recording controls and counters |
+| `components/service/board/include/board.h` | Public board services and initialization results |
+| `components/base/board_hw/include/board_pins.h` | Shared GPIO assignments and signal polarities |
+| `components/service/board/board.c` | Startup, status and parameter synchronization |
+| [Hardware transport](../../components/base/board_hw/README.md) | Shared I²C and ES8311/I²S ownership |
+| [LCD](../../components/base/lcd/README.md), [touch](../../components/base/touch/README.md), [mic](../../components/base/mic/README.md), [speaker](../../components/base/speaker/README.md) | Individually reusable peripheral APIs |
+| [Parameters](../../components/service/param/README.md) | Typed controls, callbacks and NVS persistence |
+| [front-user](../../components/logic/front-user/README.md) | LCD drawing, gestures and UI events |
+| [core-fsm](../../components/logic/core-fsm/README.md) | Diagnostics state, event handling and live data publication |
+| [diagnostics](../../components/service/diagnostics/README.md) | Hardware measurements, recording, playback and tone test |
 | `main/Kconfig.projbuild` | Build-time switch for diagnostic mode |
 
 Inspect the [sample board package](../../1-sampel_project/esp32_s3_es3c28p/README.md) for initialization order and component candidates. Verify dependency resolution on ESP-IDF 6.1.1 and record tested versions before adopting them. Keep the first display test independent of LVGL so that a panel fault can be isolated from a UI fault.
@@ -64,10 +68,10 @@ Inspect the [sample board package](../../1-sampel_project/esp32_s3_es3c28p/READM
 
 | Check | Record | Status |
 |---|---|---|
-| Baseline and diagnostic builds | Revision, SDK, image size, result | Pending |
-| Board and memory | Board revision, flash, PSRAM, boot log | Pending |
-| Display and touch | Photo, successful taps / 15, rotation, edge checks | Pending |
-| Audio | Amplifier marking, speaker, level response, intelligibility | Pending |
+| Baseline and diagnostic builds | ESP-IDF 6.1.1, initial M1 application 253,024 bytes. See [test procedure](m1-test.md). | Build and host tests passed |
+| Board and memory | First COM4 log confirmed ESP32-S3 chip revision v0.2, 16 MiB flash and 8 MiB PSRAM. PCB revision unconfirmed. | Memory verified |
+| Display and touch | First COM4 log reached 15/15 taps with zero touch errors. Visual rotation and colors still need inspection. | Touch count verified |
+| Audio | Both test tones detected after refactoring. See [audio tests](m1-test.md). | Voice intelligibility check pending |
 | Combined operation | Duration, errors, resets, minimum free memory | Pending |
 
 ## 2. Remaining delivery sequence

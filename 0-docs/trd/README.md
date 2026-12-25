@@ -8,7 +8,7 @@ Start with the [development plan and M1 checklist](development-plan.md).
 
 Plan for **seven milestones**. M5 delivers a useful desktop monitor with live prices, saved settings and audible alarms. M6 adds hands-free queries. M7 qualifies the complete release on the physical board.
 
-The [starter firmware](../../main/main.c) has an empty entry point. Its [build defaults](../../sdkconfig.defaults) select ESP32-S3, 16 MB flash, octal PSRAM and the USB Serial/JTAG console. The successful blank build is the starting point. All seven milestones still require implementation and testing.
+The [firmware entry point](../../main/main.c) now starts [M1 diagnostics](m1-test.md) by default. Its [build defaults](../../sdkconfig.defaults) select ESP32-S3, 16 MB flash, octal PSRAM and the USB Serial/JTAG console. The diagnostic build and PC tests pass. Physical M1 validation and M2–M7 remain open.
 
 | Milestone | What you can demonstrate at the end | Depends on | Engineer-days |
 |---|---|---|---:|

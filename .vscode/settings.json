@@ -11,5 +11,7 @@
     "idf.extensionActivationMode": "always",
     "cmake.configureOnOpen": false,
     "cmake.configureOnEdit": false,
-    "cmake.automaticReconfigure": false
+    "cmake.automaticReconfigure": false,
+    "idf.port": "COM4",
+    "idf.flashType": "UART"
 }
